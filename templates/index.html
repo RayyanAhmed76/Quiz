@@ -1,0 +1,1266 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Shan Flavor Guru | Discover Your Taste Personality</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ─────────────────────── RESET & BASE ─────────────────────── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --red:       #C8111F;
+      --red-dark:  #8B0000;
+      --red-light: #E83040;
+      --gold:      #FFD200;
+      --gold2:     #FF9000;
+      --silver:    #C8C8C8;
+      --dark:      #0a0203;
+      --dark2:     #160406;
+      --card:      rgba(255,255,255,0.05);
+      --border:    rgba(255,255,255,0.10);
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Poppins', sans-serif;
+      background: var(--dark);
+      color: #fff;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ─────────────────────── SHAN OVAL LOGO ─────────────────────── */
+    .shan-oval {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #e8e8e8 0%, #f5f5f5 25%, #b0b0b0 55%, #d8d8d8 80%, #f0f0f0 100%);
+      border-radius: 50%;
+      box-shadow:
+        0 3px 12px rgba(0,0,0,0.55),
+        inset 0 1px 3px rgba(255,255,255,0.8),
+        0 0 0 1px rgba(0,0,0,0.2);
+    }
+    .shan-oval-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 42% 28%, #ff4444 0%, #cc0000 38%, #8b0000 75%, #600 100%);
+    }
+    /* gloss highlight */
+    .shan-oval-inner::before {
+      content: '';
+      position: absolute;
+      top: 6%; left: 8%;
+      width: 84%; height: 44%;
+      background: linear-gradient(180deg, rgba(255,255,255,.30) 0%, rgba(255,255,255,.06) 100%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .shan-oval-text {
+      font-family: 'Arial Black', 'Arial Bold', Gadget, sans-serif;
+      font-weight: 900;
+      font-style: italic;
+      color: #FFD200;
+      line-height: 1;
+      position: relative; z-index: 1;
+      text-shadow:
+        1px 2px 4px rgba(0,0,0,.6),
+        0 0 8px rgba(0,0,0,.3);
+      letter-spacing: -1px;
+    }
+    .shan-oval-reg {
+      font-family: 'Poppins', sans-serif;
+      font-style: normal;
+      font-weight: 700;
+      color: #FFD200;
+      position: relative; z-index: 1;
+      vertical-align: super;
+      line-height: 1;
+    }
+
+    /* sizes */
+    .shan-oval--lg  { width: 150px; height: 92px;  padding: 4px; }
+    .shan-oval--lg  .shan-oval-inner { width: 100%; height: 100%; }
+    .shan-oval--lg  .shan-oval-text  { font-size: 44px; }
+    .shan-oval--lg  .shan-oval-reg   { font-size: 13px; }
+
+    .shan-oval--md  { width: 108px; height: 66px;  padding: 3px; }
+    .shan-oval--md  .shan-oval-inner { width: 100%; height: 100%; }
+    .shan-oval--md  .shan-oval-text  { font-size: 32px; }
+    .shan-oval--md  .shan-oval-reg   { font-size: 10px; }
+
+    .shan-oval--sm  { width: 76px;  height: 46px;  padding: 2.5px; }
+    .shan-oval--sm  .shan-oval-inner { width: 100%; height: 100%; }
+    .shan-oval--sm  .shan-oval-text  { font-size: 22px; }
+    .shan-oval--sm  .shan-oval-reg   { font-size: 8px; }
+
+    /* When actual logo PNG is loaded, hide CSS oval and show img */
+    .shan-logo-img {
+      display: block;
+      object-fit: contain;
+    }
+
+    /* ─────────────────────── SCREEN SYSTEM ─────────────────────── */
+    .screen {
+      display: none;
+      min-height: 100dvh;
+      padding: 28px 20px 44px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: screenIn 0.45s cubic-bezier(.22,1,.36,1) both;
+    }
+    .screen.active { display: flex; }
+
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─────────────────────── HERO ─────────────────────── */
+    #screen-hero {
+      background: linear-gradient(180deg, #0a0203 0%, #140305 100%);
+      text-align: center;
+      justify-content: flex-start;
+      padding: 0 0 40px;
+    }
+
+    /* ── Hero BG banner ─────────────────────── */
+    .hero-bg-wrap {
+      width: 100%;
+      margin-bottom: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    /* soft fade from image into dark bg below */
+    .hero-bg-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 60px;
+      background: linear-gradient(to bottom, transparent, #0a0203);
+    }
+
+    .hero-title {
+      font-size: clamp(34px, 9vw, 50px);
+      font-weight: 900;
+      line-height: 1.05;
+      text-align: center;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold2) 45%, var(--red-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 6px;
+    }
+    .hero-badge {
+      display: inline-block;
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.5);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 100px;
+      padding: 4px 16px;
+      margin-bottom: 18px;
+    }
+    .hero-sub {
+      font-size: 15px; color: rgba(255,255,255,.55);
+      max-width: 300px; line-height: 1.65;
+      margin-bottom: 40px;
+    }
+
+    /* ─────────────────────── BUTTONS ─────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: none; cursor: pointer;
+      font-family: 'Poppins', sans-serif; font-weight: 700;
+      transition: all .22s;
+      -webkit-appearance: none;
+    }
+    .btn:active { transform: scale(.96); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--red) 0%, var(--red-light) 100%);
+      color: #fff;
+      padding: 17px 44px;
+      border-radius: 50px;
+      font-size: 17px;
+      width: 100%; max-width: 360px;
+      box-shadow: 0 6px 24px rgba(200,17,31,.45), 0 2px 6px rgba(0,0,0,.4);
+      position: relative; overflow: hidden;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 50%;
+      background: linear-gradient(180deg, rgba(255,255,255,.15) 0%, transparent 100%);
+      border-radius: 50px 50px 0 0;
+    }
+    .btn-primary:hover { box-shadow: 0 8px 32px rgba(200,17,31,.65), 0 2px 8px rgba(0,0,0,.4); }
+
+    .btn-ghost {
+      background: rgba(255,255,255,.08);
+      border: 1.5px solid rgba(255,255,255,.15);
+      color: #fff;
+      padding: 15px 20px;
+      border-radius: 14px;
+      font-size: 15px;
+      width: 100%; max-width: 360px;
+    }
+
+    /* ─────────────────────── FORM ─────────────────────── */
+    .form-wrap { width: 100%; max-width: 380px; }
+    .field { margin-bottom: 18px; }
+    .field label {
+      display: block; font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1.5px;
+      color: rgba(255,255,255,.45); margin-bottom: 8px;
+    }
+    .field input {
+      width: 100%;
+      background: rgba(255,255,255,.06);
+      border: 2px solid rgba(255,255,255,.09);
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-size: 16px; color: #fff;
+      font-family: 'Poppins', sans-serif;
+      outline: none; transition: all .25s;
+    }
+    .field input::placeholder { color: rgba(255,255,255,.22); }
+    .field input:focus {
+      border-color: var(--red);
+      background: rgba(200,17,31,.09);
+      box-shadow: 0 0 0 4px rgba(200,17,31,.14);
+    }
+
+    /* ─────────────────────── ENTRY SCREEN ─────────────────────── */
+    #screen-entry {
+      background: linear-gradient(180deg, #0a0203 0%, #140406 100%);
+    }
+    .entry-brand {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 10px; margin-bottom: 28px;
+    }
+    .entry-brand-label {
+      font-size: 12px; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold);
+    }
+    .screen-title  { font-size: 26px; font-weight: 800; color: var(--gold); text-align: center; margin-bottom: 6px; }
+    .screen-sub    { font-size: 13px; color: rgba(255,255,255,.50); text-align: center; margin-bottom: 30px; max-width: 320px; line-height: 1.55; }
+
+    /* ─────────────────────── PROGRESS BAR ─────────────────────── */
+    .progress-wrap {
+      width: 100%; max-width: 380px;
+      margin-bottom: 26px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .progress-track { flex: 1; height: 5px; background: rgba(255,255,255,.10); border-radius: 3px; overflow: hidden; }
+    .progress-fill  { height: 100%; background: linear-gradient(90deg, var(--red), var(--gold)); border-radius: 3px; transition: width .6s cubic-bezier(.22,1,.36,1); }
+    .progress-label { font-size: 12px; font-weight: 700; color: rgba(255,255,255,.35); white-space: nowrap; }
+
+    /* ─────────────────────── QUESTION SCREEN ─────────────────────── */
+    .q-screen { background: linear-gradient(180deg, #0a0203 0%, #130405 100%); }
+    .q-badge {
+      display: inline-block;
+      background: rgba(200,17,31,.18);
+      border: 1px solid rgba(200,17,31,.38);
+      color: var(--red-light);
+      font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1.5px;
+      padding: 4px 14px; border-radius: 100px; margin-bottom: 16px;
+    }
+    .q-emoji { font-size: 46px; margin-bottom: 12px; }
+    .q-text  { font-size: clamp(22px, 6vw, 28px); font-weight: 800; line-height: 1.25; text-align: center; margin-bottom: 26px; max-width: 340px; }
+
+    /* ─────────────────────── OPTION CARDS ─────────────────────── */
+    .options { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 12px; }
+    .opt {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 17px 20px;
+      cursor: pointer;
+      display: flex; align-items: center; gap: 16px;
+      transition: all .22s;
+      position: relative; overflow: hidden;
+    }
+    .opt::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(200,17,31,.12), transparent);
+      opacity: 0; transition: opacity .22s;
+      border-radius: 16px;
+    }
+    .opt:hover::after, .opt.selected::after { opacity: 1; }
+    .opt:hover  { border-color: rgba(200,17,31,.45); transform: translateY(-2px); }
+    .opt.selected {
+      border-color: var(--red);
+      background: rgba(200,17,31,.14);
+      box-shadow: 0 0 0 3px rgba(200,17,31,.18), 0 8px 24px rgba(200,17,31,.22);
+    }
+    .opt-icon  { font-size: 32px; flex-shrink: 0; }
+    .opt-body  { flex: 1; }
+    .opt-title { font-size: 16px; font-weight: 700; }
+    .opt-sub   { font-size: 12px; color: rgba(255,255,255,.48); margin-top: 2px; }
+    .opt-check {
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,.18); flex-shrink: 0;
+      transition: all .22s;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px;
+    }
+    .opt.selected .opt-check { background: var(--red); border-color: var(--red); }
+    .opt.selected .opt-check::after { content: '✓'; color: #fff; }
+
+    /* ─────────────────────── PROCESSING ─────────────────────── */
+    #screen-processing {
+      background: radial-gradient(ellipse at 50% 40%, #1e0406 0%, #0a0203 70%);
+      position: relative; overflow: hidden; text-align: center;
+    }
+    #particle-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+    .proc-ring-wrap {
+      position: relative; width: 190px; height: 190px;
+      margin: 0 auto 28px; flex-shrink: 0; z-index: 2;
+    }
+    .proc-ring {
+      position: absolute; inset: 0; border-radius: 50%;
+      border: 4px solid transparent;
+      border-top-color: var(--red);
+      border-right-color: var(--gold);
+      animation: spin 1.4s linear infinite;
+    }
+    .proc-ring-inner {
+      position: absolute; inset: 14px; border-radius: 50%;
+      border: 3px solid transparent;
+      border-bottom-color: var(--red-light);
+      border-left-color: var(--gold2);
+      animation: spin 1s linear infinite reverse;
+    }
+    .proc-center {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    /* Shan logo spins in the center */
+    .proc-shan { animation: spinReverse 1.4s linear infinite; }
+
+    @keyframes spin        { to { transform: rotate(360deg);  } }
+    @keyframes spinReverse { to { transform: rotate(-360deg); } }
+
+    .proc-title {
+      font-size: 20px; font-weight: 700; line-height: 1.45;
+      margin-bottom: 8px; z-index: 2;
+      animation: textFlicker 1.9s ease-in-out infinite;
+    }
+    .proc-sub { font-size: 13px; color: rgba(255,255,255,.42); margin-bottom: 30px; z-index: 2; }
+
+    @keyframes textFlicker { 0%,100% { opacity: 1; } 50% { opacity: .5; } }
+
+    .dots { display: flex; gap: 8px; justify-content: center; z-index: 2; }
+    .dot  { width: 9px; height: 9px; border-radius: 50%; animation: dotBounce 1.4s ease-in-out infinite; }
+    .dot:nth-child(1) { background: var(--red);       animation-delay: 0s;  }
+    .dot:nth-child(2) { background: var(--gold);      animation-delay: .2s; }
+    .dot:nth-child(3) { background: var(--red-light); animation-delay: .4s; }
+
+    @keyframes dotBounce { 0%,60%,100% { transform: translateY(0); } 30% { transform: translateY(-14px); } }
+
+    /* ─────────────────────── RESULT ─────────────────────── */
+    #screen-result {
+      justify-content: flex-start;
+      padding-top: 30px;
+      background:
+        radial-gradient(ellipse at 50% 15%, rgba(200,17,31,.18) 0%, transparent 55%),
+        linear-gradient(180deg, #0a0203 0%, #140305 100%);
+    }
+
+    .result-wrap { width: 100%; max-width: 400px; }
+
+    /* top logo bar */
+    .result-logo-bar {
+      display: flex; align-items: center; justify-content: center;
+      gap: 10px; margin-bottom: 18px;
+    }
+    .result-logo-divider {
+      flex: 1; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,210,0,.3), transparent);
+      max-width: 70px;
+    }
+
+    /* greeting */
+    .result-greeting {
+      text-align: center; margin-bottom: 20px;
+    }
+    .result-greeting-pre  { font-size: 13px; color: rgba(255,255,255,.4); font-style: italic; margin-bottom: 4px; }
+    .result-greeting-name { font-size: clamp(28px, 7vw, 34px); font-weight: 900; color: #fff; line-height: 1.1; margin-bottom: 3px; }
+    .result-greeting-post { font-size: 14px; color: rgba(255,255,255,.48); }
+
+    /* badge */
+    .result-badge {
+      background: linear-gradient(160deg, #1a0406, #240810);
+      border: 2.5px solid var(--gold);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 0 60px rgba(255,210,0,.10), 0 20px 60px rgba(0,0,0,.55);
+      margin-bottom: 18px;
+      animation: badgeReveal .7s cubic-bezier(.175,.885,.32,1.275) both;
+      position: relative;
+    }
+    @keyframes badgeReveal {
+      from { transform: scale(.5) rotate(-6deg); opacity: 0; }
+      to   { transform: scale(1) rotate(0deg);   opacity: 1; }
+    }
+
+    /* dish image */
+    .result-dish-img {
+      width: 100%; aspect-ratio: 16/9;
+      object-fit: cover;
+      display: block;
+    }
+    .result-dish-placeholder {
+      width: 100%; aspect-ratio: 16/9;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 72px;
+      background: linear-gradient(135deg, rgba(200,17,31,.2), rgba(255,210,0,.08));
+    }
+
+    /* gold shimmer bar below image */
+    .badge-stripe {
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* badge sparkle corners */
+    .badge-spark {
+      position: absolute; font-size: 16px; opacity: 0;
+      animation: sparkPop 3s ease-in-out infinite;
+    }
+    .badge-spark:nth-child(1) { top: 8px;  left: 12px;  animation-delay: 0s;   }
+    .badge-spark:nth-child(2) { top: 8px;  right: 12px; animation-delay: .7s;  }
+    .badge-spark:nth-child(3) { bottom: 8px; left: 16px;  animation-delay: 1.4s; }
+    .badge-spark:nth-child(4) { bottom: 8px; right: 16px; animation-delay: 2.1s; }
+    @keyframes sparkPop {
+      0%,80%,100% { opacity: 0; transform: scale(.6) rotate(0deg);  }
+      40%          { opacity: .9; transform: scale(1.3) rotate(20deg); }
+    }
+
+    .badge-body { padding: 22px 22px 20px; }
+
+    .result-title {
+      font-size: clamp(22px, 6vw, 27px);
+      font-weight: 900; line-height: 1.15;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .result-tagline {
+      font-size: 14px; color: rgba(255,255,255,.72);
+      font-style: italic; margin-bottom: 16px;
+      text-align: center; line-height: 1.45;
+    }
+    .result-desc {
+      font-size: 13px; color: rgba(255,255,255,.52);
+      line-height: 1.72;
+      background: rgba(255,255,255,.04);
+      border-radius: 12px; padding: 13px 15px;
+      border: 1px solid rgba(255,255,255,.07);
+    }
+
+    /* product */
+    .product-rec {
+      background: rgba(200,17,31,.08);
+      border: 1.5px solid rgba(200,17,31,.22);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 16px;
+    }
+    .product-img {
+      width: 72px; height: 72px;
+      object-fit: contain;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.06);
+      padding: 4px;
+    }
+    .product-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--red-light); margin-bottom: 3px; }
+    .product-name  { font-size: 15px; font-weight: 700; color: #fff; }
+
+    /* retake */
+    .retake-wrap { text-align: center; margin-bottom: 20px; }
+
+    /* footer */
+    .result-footer {
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; opacity: .25;
+    }
+    .result-footer-text { font-size: 10px; letter-spacing: .5px; }
+
+    /* ─────────────────────── BG PARTICLES ─────────────────────── */
+    #bg-layer { position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden; }
+    .bg-p {
+      position: absolute;
+      animation: bgFloat linear infinite;
+      opacity: .07;
+    }
+    @keyframes bgFloat {
+      0%   { transform: translateY(110vh) rotate(0deg);   opacity: 0; }
+      5%   { opacity: .07; }
+      95%  { opacity: .07; }
+      100% { transform: translateY(-60px) rotate(360deg); opacity: 0; }
+    }
+
+    /* ─────────────────────── CONFETTI ─────────────────────── */
+    .confetti {
+      position: fixed; top: -16px;
+      border-radius: 3px;
+      pointer-events: none; z-index: 9999;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      0%   { transform: translateY(0) rotate(0deg)    scaleX(1);  opacity: 1; }
+      50%  { transform: translateY(50vh) rotate(400deg) scaleX(-1); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg) scaleX(1);  opacity: 0; }
+    }
+
+    /* ─────────────────────── SHAKE ─────────────────────── */
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      20%      { transform: translateX(-8px); }
+      40%      { transform: translateX(8px); }
+      60%      { transform: translateX(-5px); }
+      80%      { transform: translateX(5px); }
+    }
+  </style>
+</head>
+<body>
+
+<div id="bg-layer"></div>
+
+<!-- ════════════════════════════════════════════════
+     SHAN OVAL LOGO — reusable component
+     (If shan-logo.png is present, img shows; else CSS oval shows)
+════════════════════════════════════════════════ -->
+<template id="tpl-oval-lg">
+  <div style="position:relative; display:inline-block;">
+    <img src="{% static 'Shan-logo.png' %}" alt="Shan" class="shan-logo-img" width="150" height="92"
+         onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
+    <div class="shan-oval shan-oval--lg" style="display:none;">
+      <div class="shan-oval-inner">
+        <span class="shan-oval-text">Shan</span><span class="shan-oval-reg">®</span>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-oval-md">
+  <div style="position:relative; display:inline-block;">
+    <img src="{% static 'Shan-logo.png' %}" alt="Shan" class="shan-logo-img" width="108" height="66"
+         onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
+    <div class="shan-oval shan-oval--md" style="display:none;">
+      <div class="shan-oval-inner">
+        <span class="shan-oval-text">Shan</span><span class="shan-oval-reg">®</span>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-oval-sm">
+  <div style="position:relative; display:inline-block;">
+    <img src="{% static 'Shan-logo.png' %}" alt="Shan" class="shan-logo-img" width="76" height="46"
+         onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
+    <div class="shan-oval shan-oval--sm" style="display:none;">
+      <div class="shan-oval-inner">
+        <span class="shan-oval-text">Shan</span><span class="shan-oval-reg">®</span>
+      </div>
+    </div>
+  </div>
+</template>
+
+
+<!-- ════════════════════════════════════════════════
+     SCREEN 1 — HERO
+════════════════════════════════════════════════ -->
+<div class="screen active" id="screen-hero">
+  <div class="hero-bg-wrap">
+    <img src="{% static 'BG.png' %}" class="hero-bg-img" alt="Shan Flavor Guru" />
+  </div>
+
+  <span class="hero-badge">Flavor Guru</span>
+  <h1 class="hero-title">Discover Your<br>Taste Personality</h1>
+  <p class="hero-sub">
+    Answer 3 fun questions and unlock your unique flavor identity — powered by Shan's 50 years of masala wisdom.
+  </p>
+
+  <button class="btn btn-primary" onclick="goTo('screen-entry'); playClick()">
+    Start the Quiz ✨
+  </button>
+  <p style="margin-top:18px; font-size:11px; color:rgba(255,255,255,.22); letter-spacing:.5px;">
+    Less than 60 seconds &nbsp;·&nbsp; Totally free
+  </p>
+</div>
+
+
+<!-- ════════════════════════════════════════════════
+     SCREEN 2 — ENTRY
+════════════════════════════════════════════════ -->
+<div class="screen" id="screen-entry">
+  <div class="entry-brand">
+    <div id="entry-logo"></div>
+    <span class="entry-brand-label">Flavor Guru</span>
+  </div>
+
+  <h2 class="screen-title">Let's Get Started!</h2>
+  <p class="screen-sub">Just two quick details so we can make your result personal</p>
+
+  <div class="form-wrap">
+    <div class="field">
+      <label>Your Name</label>
+      <input id="inp-name" type="text" placeholder="e.g. Bilal Ahmed"
+             autocomplete="given-name" inputmode="text" />
+    </div>
+    <div class="field">
+      <label>Phone Number</label>
+      <input id="inp-phone" type="tel" placeholder="+92 3XX XXXXXXX"
+             autocomplete="tel" inputmode="tel" />
+    </div>
+
+    <button class="btn btn-primary" style="margin-top:8px;" onclick="submitEntry()">
+      Continue &rarr;
+    </button>
+    <p style="margin-top:13px; font-size:11px; color:rgba(255,255,255,.22); text-align:center; line-height:1.6;">
+      🔒 100% private &nbsp;·&nbsp; No spam, ever
+    </p>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════
+     SCREEN 3 — Q1: Weekend Vibe
+════════════════════════════════════════════════ -->
+<div class="screen q-screen" id="screen-q1">
+  <div class="progress-wrap">
+    <div class="progress-track"><div class="progress-fill" style="width:33%"></div></div>
+    <span class="progress-label">1 / 3</span>
+  </div>
+  <span class="q-badge">Question 1</span>
+  <div class="q-emoji">🎉</div>
+  <h2 class="q-text">Pick your perfect weekend vibe</h2>
+
+  <div class="options">
+    <div class="opt" onclick="pick('vibe','netflix',this)">
+      <span class="opt-icon">📺</span>
+      <div class="opt-body"><div class="opt-title">Netflix &amp; Chill</div><div class="opt-sub">Couch, snacks, good show — perfection</div></div>
+      <div class="opt-check"></div>
+    </div>
+    <div class="opt" onclick="pick('vibe','adventure',this)">
+      <span class="opt-icon">🏔️</span>
+      <div class="opt-body"><div class="opt-title">Adventure Mode</div><div class="opt-sub">Out exploring, living on the edge</div></div>
+      <div class="opt-check"></div>
+    </div>
+    <div class="opt" onclick="pick('vibe','family',this)">
+      <span class="opt-icon">👨‍👩‍👧‍👦</span>
+      <div class="opt-body"><div class="opt-title">Family Dinner</div><div class="opt-sub">Daig on the stove, everyone together</div></div>
+      <div class="opt-check"></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════
+     SCREEN 4 — Q2: Spice
+════════════════════════════════════════════════ -->
+<div class="screen q-screen" id="screen-q2">
+  <div class="progress-wrap">
+    <div class="progress-track"><div class="progress-fill" style="width:66%"></div></div>
+    <span class="progress-label">2 / 3</span>
+  </div>
+  <span class="q-badge">Question 2</span>
+  <div class="q-emoji">🌶️</div>
+  <h2 class="q-text">Your spice tolerance level?</h2>
+
+  <div class="options">
+    <div class="opt" onclick="pick('spice','mild',this)">
+      <span class="opt-icon">😌</span>
+      <div class="opt-body"><div class="opt-title">Mild &amp; Mellow</div><div class="opt-sub">Flavor first, fire later — much later</div></div>
+      <div class="opt-check"></div>
+    </div>
+    <div class="opt" onclick="pick('spice','medium',this)">
+      <span class="opt-icon">😤</span>
+      <div class="opt-body"><div class="opt-title">Medium — Just Right</div><div class="opt-sub">Spicy but won't call the ambulance</div></div>
+      <div class="opt-check"></div>
+    </div>
+    <div class="opt" onclick="pick('spice','hot',this)">
+      <span class="opt-icon">🔥</span>
+      <div class="opt-body"><div class="opt-title">Desi Hot 🔥</div><div class="opt-sub">Sweating = flavor. Bring. It. On!</div></div>
+      <div class="opt-check"></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════
+     SCREEN 5 — Q3: Comfort Food
+════════════════════════════════════════════════ -->
+<div class="screen q-screen" id="screen-q3">
+  <div class="progress-wrap">
+    <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
+    <span class="progress-label">3 / 3</span>
+  </div>
+  <span class="q-badge">Question 3</span>
+  <div class="q-emoji">🍽️</div>
+  <h2 class="q-text">Choose your comfort food mood</h2>
+
+  <div class="options">
+    <div class="opt" onclick="pick('mood','rice',this)">
+      <span class="opt-icon">🍚</span>
+      <div class="opt-body"><div class="opt-title">Rice Heaven</div><div class="opt-sub">Biryani, pulao, chawal — any time, any day</div></div>
+      <div class="opt-check"></div>
+    </div>
+    <div class="opt" onclick="pick('mood','bbq',this)">
+      <span class="opt-icon">🥩</span>
+      <div class="opt-body"><div class="opt-title">BBQ &amp; Grill</div><div class="opt-sub">Tikka, seekh, boti — fire it up!</div></div>
+      <div class="opt-check"></div>
+    </div>
+    <div class="opt" onclick="pick('mood','curry',this)">
+      <span class="opt-icon">🍛</span>
+      <div class="opt-body"><div class="opt-title">Curry Lover</div><div class="opt-sub">Rich gravies, deep flavors, pure comfort</div></div>
+      <div class="opt-check"></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════
+     SCREEN 6 — AI PROCESSING
+════════════════════════════════════════════════ -->
+<div class="screen" id="screen-processing">
+  <canvas id="particle-canvas"></canvas>
+
+  <div class="proc-ring-wrap">
+    <div class="proc-ring"></div>
+    <div class="proc-ring-inner"></div>
+    <div class="proc-center">
+      <div class="proc-shan" id="proc-logo"></div>
+    </div>
+  </div>
+
+  <h2 class="proc-title" id="proc-title">
+    Shan Flavor Guru is analyzing<br>your taste buds…
+  </h2>
+  <p class="proc-sub" id="proc-sub">Mixing the perfect masala blend…</p>
+
+  <div class="dots">
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════
+     SCREEN 7 — RESULT
+════════════════════════════════════════════════ -->
+<div class="screen" id="screen-result">
+  <div class="result-wrap">
+
+    <!-- Shan logo divider bar -->
+    <div class="result-logo-bar">
+      <div class="result-logo-divider"></div>
+      <div id="result-logo"></div>
+      <div class="result-logo-divider"></div>
+    </div>
+
+    <!-- Personalised greeting -->
+    <div class="result-greeting">
+      <p class="result-greeting-pre">✨ Shan Flavor Guru declares…</p>
+      <h2 class="result-greeting-name" id="res-name"></h2>
+      <p class="result-greeting-post">you are a true…</p>
+    </div>
+
+    <!-- Badge -->
+    <div class="result-badge">
+      <span class="badge-spark">✨</span>
+      <span class="badge-spark">⭐</span>
+      <span class="badge-spark">✨</span>
+      <span class="badge-spark">⭐</span>
+
+      <!-- Dish image — replaced from emoji -->
+      <img id="res-dish-img" class="result-dish-img" src="" alt="Dish" />
+      <div id="res-dish-placeholder" class="result-dish-placeholder" style="display:none;"></div>
+
+      <div class="badge-stripe"></div>
+
+      <div class="badge-body">
+        <div class="result-title"   id="res-title"></div>
+        <div class="result-tagline" id="res-tagline"></div>
+        <div class="result-desc"    id="res-desc"></div>
+      </div>
+    </div>
+
+    <!-- Product rec -->
+    <div class="product-rec">
+      <img id="res-product-img" class="product-img" src="" alt="Shan product" />
+      <div>
+        <div class="product-label">Your Perfect Shan Match</div>
+        <div class="product-name" id="res-product"></div>
+      </div>
+    </div>
+
+    <!-- Retake only -->
+    <div class="retake-wrap">
+      <button class="btn btn-ghost" onclick="retake()">🔄 Retake the Quiz</button>
+    </div>
+
+    <!-- Footer -->
+    <div class="result-footer">
+      <div id="footer-logo"></div>
+      <span class="result-footer-text">shanfoods.com</span>
+    </div>
+
+  </div>
+</div>
+
+
+<script>
+/* ════════════════════════════════════════════
+   LOGO INJECTION
+   Stamps the Shan oval (img-with-CSS-fallback) into slots
+════════════════════════════════════════════ */
+function stampLogo(containerId, tplId) {
+  const slot = document.getElementById(containerId);
+  const tpl  = document.getElementById(tplId);
+  if (!slot || !tpl) return;
+  slot.appendChild(tpl.content.cloneNode(true));
+}
+stampLogo('hero-logo',   'tpl-oval-lg');
+stampLogo('entry-logo',  'tpl-oval-md');
+stampLogo('proc-logo',   'tpl-oval-sm');
+stampLogo('result-logo', 'tpl-oval-md');
+stampLogo('footer-logo', 'tpl-oval-sm');
+
+/* ════════════════════════════════════════════
+   STATE
+════════════════════════════════════════════ */
+const S = { name:'', phone:'', vibe:'', spice:'', mood:'' };
+
+/* ════════════════════════════════════════════
+   STATIC FILE BASE URL (injected by Django)
+════════════════════════════════════════════ */
+const STATIC_URL = "{% get_static_prefix %}";
+
+/* ════════════════════════════════════════════
+   RESULTS DATABASE
+════════════════════════════════════════════ */
+const RESULTS = {
+  'hot-rice': {
+    image:        STATIC_URL + 'dishes/biryani-hot.jpg',
+    fallbackEmoji:'🍚🔥',
+    title:        'Spicy Biryani Royalty',
+    tagline:      '"Bold, flavorful, and absolutely unstoppable!"',
+    desc:         'You live life at full spice! Like a perfectly layered dam biryani, you\'re complex, bold, and leave everyone craving more. Life is your masala — the spicier the better.',
+    product:      'Shan Special Biryani Masala',
+    productImage: STATIC_URL + 'Shan Special Biryani Masala.png'
+  },
+  'hot-bbq': {
+    image:        STATIC_URL + 'dishes/seekh-kabab.jpg',
+    fallbackEmoji:'🥩🔥',
+    title:        'Blazing BBQ Champion',
+    tagline:      '"Smoky, fierce, and born for the grill!"',
+    desc:         'Fire is your native language. You turn up the heat in everything you touch. Like a perfectly charred seekh kabab — smoky on the outside, bursting with passion within.',
+    product:      'Shan BBQ Masala',
+    productImage: STATIC_URL + 'Shan BBQ Masala.png'
+  },
+  'hot-curry': {
+    image:        STATIC_URL + 'dishes/rogan-josh.jpg',
+    fallbackEmoji:'🍛🔥',
+    title:        'Desi Curry Fire Master',
+    tagline:      '"Intense, layered, and deeply unforgettable!"',
+    desc:         'Rich, bold, and beautifully complex — exactly like the curry you love. You have layers people take time to discover, but once they do? They\'re completely and utterly hooked.',
+    product:      'Shan Rogan Josh Masala',
+    productImage: STATIC_URL + 'Shan Rogan Josh Masala.png'
+  },
+  'medium-rice': {
+    image:        STATIC_URL + 'dishes/sindhi-biryani.jpg',
+    fallbackEmoji:'🍚👑',
+    title:        'Biryani Connoisseur',
+    tagline:      '"Perfectly balanced — royally delicious!"',
+    desc:         'You have a refined palate and know exactly what you want. Like a perfectly balanced biryani, you hit every note — spice, aroma, texture — with effortless and undeniable grace.',
+    product:      'Shan Sindhi Biryani Masala',
+    productImage: STATIC_URL + 'Shan Sindhi Biryani Masala.png'
+  },
+  'medium-bbq': {
+    image:        STATIC_URL + 'dishes/chicken-tikka.jpg',
+    fallbackEmoji:'🥩⭐',
+    title:        'Masala BBQ Maestro',
+    tagline:      '"Smoky, spiced, and absolutely legendary!"',
+    desc:         'You\'re the MVP of every gathering. Not too tame, not too wild — you bring exactly the right energy to any cookout. The tikka never lies, and neither do you.',
+    product:      'Shan Chicken Tikka Masala',
+    productImage: STATIC_URL + 'Shan Chicken Tikka Masala.png'
+  },
+  'medium-curry': {
+    image:        STATIC_URL + 'dishes/butter-chicken.jpg',
+    fallbackEmoji:'🍛💛',
+    title:        'Curry Aficionado',
+    tagline:      '"Rich, warm, and endlessly satisfying!"',
+    desc:         'Like a beautifully spiced curry, you bring warmth and depth to everyone around you. Approachable yet sophisticated — the person every gathering needs at the center.',
+    product:      'Shan Butter Chicken Masala',
+    productImage: STATIC_URL + 'Shan Butter Chicken Masala.png'
+  },
+  'mild-rice': {
+    image:        STATIC_URL + 'dishes/yakhni-pulao.jpg',
+    fallbackEmoji:'🍚🌸',
+    title:        'Comfort Pulao Soul',
+    tagline:      '"Gentle, comforting, and always just right!"',
+    desc:         'You\'re the calm that everyone needs. Like a perfectly seasoned yakhni pulao, you bring peace, warmth, and quiet joy wherever you go. Understated — but absolutely essential.',
+    product:      'Shan Yakhni Pulao Masala',
+    productImage: STATIC_URL + 'Shan Yakhni Pulao Masala.png'
+  },
+  'mild-bbq': {
+    image:        STATIC_URL + 'dishes/shami-kabab.jpg',
+    fallbackEmoji:'🥩✨',
+    title:        'Smoky Kabab Explorer',
+    tagline:      '"Adventurous at heart, refined in taste!"',
+    desc:         'You have an explorer\'s spirit with a gentle, thoughtful touch. Like a perfectly crafted shami kabab — subtle in spice but incredibly rich in flavor and personality.',
+    product:      'Shan Shami Kabab Masala',
+    productImage: STATIC_URL + 'Shan Shami Kabab Masala.png'
+  },
+  'mild-curry': {
+    image:        STATIC_URL + 'dishes/korma.jpg',
+    fallbackEmoji:'🍛💫',
+    title:        'Gentle Curry Dreamer',
+    tagline:      '"Sweet, warm, and full of beautiful heart!"',
+    desc:         'You\'re the soul who makes everyone feel at home. Like a lovingly prepared korma, you\'re rich with warmth and grace — a sweetness that makes the whole world taste better.',
+    product:      'Shan Korma Masala',
+    productImage: STATIC_URL + 'Shan Korma Masala.png'
+  }
+};
+
+const VIBE_LINE = {
+  netflix:   'You bring incredible flavor to even the coziest moments.',
+  adventure: 'You carry that bold spirit into every new adventure.',
+  family:    'You\'re the heart and soul of every family table.'
+};
+
+/* ════════════════════════════════════════════
+   NAVIGATION
+════════════════════════════════════════════ */
+function goTo(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  el.style.animation = 'none';
+  el.offsetHeight;
+  el.style.animation = '';
+  el.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+/* ════════════════════════════════════════════
+   ENTRY FORM
+════════════════════════════════════════════ */
+function submitEntry() {
+  const name  = document.getElementById('inp-name').value.trim();
+  const phone = document.getElementById('inp-phone').value.trim();
+  if (!name)  { shake('inp-name');  return; }
+  if (!phone) { shake('inp-phone'); return; }
+  S.name = name; S.phone = phone;
+  playClick();
+  goTo('screen-q1');
+}
+function shake(id) {
+  const el = document.getElementById(id);
+  el.style.animation = 'none';
+  el.offsetHeight;
+  el.style.animation = 'shake .4s ease';
+  el.focus();
+}
+
+/* ════════════════════════════════════════════
+   OPTION PICKER
+════════════════════════════════════════════ */
+function pick(key, val, el) {
+  el.closest('.options').querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  S[key] = val;
+  playClick();
+  setTimeout(() => {
+    if (key === 'vibe')  goTo('screen-q2');
+    if (key === 'spice') goTo('screen-q3');
+    if (key === 'mood')  startProcessing();
+  }, 370);
+}
+
+/* ════════════════════════════════════════════
+   PROCESSING
+════════════════════════════════════════════ */
+const PROC_STEPS = [
+  ['Shan Flavor Guru is analyzing<br>your taste buds…',       'Mixing the perfect masala blend…'],
+  ['Scanning your spice<br>tolerance levels…',                 'Cross-referencing 50 years of Shan recipes…'],
+  ['Calculating your unique<br>flavor personality…',           'The Guru is almost ready — hold tight!'],
+  ['Your taste profile is<br>ready to be revealed!',           'Preparing your personalized result…']
+];
+
+let canvasAnim = null;
+
+function startProcessing() {
+  goTo('screen-processing');
+  playProcessing();
+
+  let step = 0;
+  const iv = setInterval(() => {
+    step++;
+    if (step < PROC_STEPS.length) {
+      document.getElementById('proc-title').innerHTML = PROC_STEPS[step][0];
+      document.getElementById('proc-sub').textContent  = PROC_STEPS[step][1];
+    } else clearInterval(iv);
+  }, 950);
+
+  initCanvas();
+  setTimeout(showResult, 4000);
+}
+
+/* ════════════════════════════════════════════
+   PARTICLE CANVAS
+════════════════════════════════════════════ */
+function initCanvas() {
+  const canvas = document.getElementById('particle-canvas');
+  const ctx    = canvas.getContext('2d');
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const ICONS = ['🌶️','✨','🔥','⭐','💫','🍛','🌿','🫙'];
+  const particles = Array.from({ length: 32 }, () => ({
+    x:     Math.random() * canvas.width,
+    y:     canvas.height + Math.random() * 260,
+    icon:  ICONS[Math.floor(Math.random() * ICONS.length)],
+    speed: .6 + Math.random() * 1.9,
+    size:  15 + Math.random() * 22,
+    rot:   Math.random() * 360,
+    rSpd:  (Math.random() - .5) * 4,
+    delay: Math.random() * 1500,
+    born:  Date.now()
+  }));
+
+  if (canvasAnim) cancelAnimationFrame(canvasAnim);
+
+  function draw() {
+    if (!document.getElementById('screen-processing').classList.contains('active')) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const now = Date.now();
+    for (const p of particles) {
+      if (now - p.born < p.delay) continue;
+      p.y  -= p.speed;
+      p.rot += p.rSpd;
+      if (p.y < -50) { p.y = canvas.height + 50; p.x = Math.random() * canvas.width; p.born = now; }
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI / 180);
+      ctx.font = `${p.size}px serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.globalAlpha = .55;
+      ctx.fillText(p.icon, 0, 0);
+      ctx.restore();
+    }
+    canvasAnim = requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+/* ════════════════════════════════════════════
+   RESULT
+════════════════════════════════════════════ */
+function showResult() {
+  const key  = `${S.spice}-${S.mood}`;
+  const data = RESULTS[key] || RESULTS['medium-rice'];
+  const vLine = VIBE_LINE[S.vibe] || '';
+
+  document.getElementById('res-name').textContent    = S.name + ',';
+  document.getElementById('res-title').textContent   = data.title;
+  document.getElementById('res-tagline').textContent = data.tagline;
+  document.getElementById('res-desc').textContent    = data.desc + (vLine ? ' ' + vLine : '');
+  document.getElementById('res-product').textContent    = data.product;
+  document.getElementById('res-product-img').src        = data.productImage;
+
+  /* dish image with fallback to emoji placeholder */
+  const img  = document.getElementById('res-dish-img');
+  const phld = document.getElementById('res-dish-placeholder');
+  img.src = data.image;
+  img.style.display = 'block';
+  phld.style.display = 'none';
+  img.onerror = () => {
+    img.style.display = 'none';
+    phld.style.display = 'flex';
+    phld.textContent = data.fallbackEmoji;
+  };
+
+  /* Fire-and-forget: save submission to backend */
+  saveSubmission(key, data.title);
+
+  playSuccess();
+  goTo('screen-result');
+  launchConfetti();
+}
+
+/* ════════════════════════════════════════════
+   BACKEND SUBMISSION  (silent — never blocks UX)
+════════════════════════════════════════════ */
+async function saveSubmission(resultKey, resultTitle) {
+  try {
+    const res  = await fetch('/api/submit/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name:        S.name,
+        phone:       S.phone,
+        vibe:        S.vibe,
+        spice:       S.spice,
+        mood:        S.mood,
+        resultKey,
+        resultTitle
+      })
+    });
+    const body = await res.json();
+    if (!res.ok || !body.ok) {
+      console.error('[Shan] Submission failed — HTTP', res.status, body.error || '');
+    } else {
+      console.log('[Shan] Submission saved, id:', body.id);
+    }
+  } catch (err) {
+    /* Network error — never interrupts the quiz UX */
+    console.warn('[Shan] Submission not saved (network):', err.message);
+  }
+}
+
+/* ════════════════════════════════════════════
+   CONFETTI
+════════════════════════════════════════════ */
+function launchConfetti() {
+  const COLORS = ['#C8111F','#FFD200','#FF4B6E','#FF9000','#fff'];
+  for (let i = 0; i < 90; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'confetti';
+      const size = 6 + Math.random() * 9;
+      el.style.cssText = [
+        `left:${Math.random()*100}vw`,
+        `width:${size}px`,
+        `height:${size}px`,
+        `background:${COLORS[Math.floor(Math.random()*COLORS.length)]}`,
+        `border-radius:${Math.random()>.5?'50%':'2px'}`,
+        `animation-duration:${1.8+Math.random()*2.2}s`,
+        `animation-delay:${Math.random()*.6}s`
+      ].join(';');
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 5000);
+    }, i * 28);
+  }
+}
+
+/* ════════════════════════════════════════════
+   RETAKE
+════════════════════════════════════════════ */
+function retake() {
+  Object.keys(S).forEach(k => S[k] = '');
+  document.getElementById('inp-name').value  = '';
+  document.getElementById('inp-phone').value = '';
+  document.querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
+  goTo('screen-hero');
+}
+
+/* ════════════════════════════════════════════
+   SOUND — Web Audio API
+════════════════════════════════════════════ */
+let _ctx = null;
+function ac() {
+  if (!_ctx) { try { _ctx = new (window.AudioContext||window.webkitAudioContext)(); } catch(e) {} }
+  return _ctx;
+}
+function playClick() {
+  const c = ac(); if (!c) return;
+  const o = c.createOscillator(), g = c.createGain();
+  o.connect(g); g.connect(c.destination);
+  o.frequency.setValueAtTime(880, c.currentTime);
+  o.frequency.exponentialRampToValueAtTime(520, c.currentTime + .13);
+  g.gain.setValueAtTime(.22, c.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001, c.currentTime + .18);
+  o.start(); o.stop(c.currentTime + .18);
+}
+function playProcessing() {
+  const c = ac(); if (!c) return;
+  for (let i = 0; i < 6; i++) {
+    setTimeout(() => {
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = 'sawtooth';
+      o.connect(g); g.connect(c.destination);
+      o.frequency.setValueAtTime(180+Math.random()*280, c.currentTime);
+      o.frequency.exponentialRampToValueAtTime(80+Math.random()*160, c.currentTime+.35);
+      g.gain.setValueAtTime(.07, c.currentTime);
+      g.gain.exponentialRampToValueAtTime(.001, c.currentTime+.35);
+      o.start(); o.stop(c.currentTime+.35);
+    }, i * 500);
+  }
+}
+function playSuccess() {
+  const c = ac(); if (!c) return;
+  [523,659,784,1047].forEach((f,i) => {
+    const o = c.createOscillator(), g = c.createGain();
+    o.connect(g); g.connect(c.destination);
+    const t = c.currentTime + i * .13;
+    o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(.26, t+.03);
+    g.gain.exponentialRampToValueAtTime(.001, t+.36);
+    o.start(t); o.stop(t+.36);
+  });
+}
+
+/* ════════════════════════════════════════════
+   AMBIENT BG PARTICLES
+════════════════════════════════════════════ */
+(function() {
+  const ICONS = ['🌶️','✨','⭐','💫','🔥'];
+  const bg = document.getElementById('bg-layer');
+  for (let i = 0; i < 10; i++) {
+    const el = document.createElement('div');
+    el.className = 'bg-p';
+    el.textContent = ICONS[i % ICONS.length];
+    const size = 13 + Math.random() * 17;
+    el.style.cssText = [
+      `left:${Math.random()*100}%`,
+      `font-size:${size}px`,
+      `animation-duration:${10+Math.random()*14}s`,
+      `animation-delay:${-(Math.random()*14)}s`
+    ].join(';');
+    bg.appendChild(el);
+  }
+})();
+
+/* ════════════════════════════════════════════
+   KEYBOARD
+════════════════════════════════════════════ */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    const a = document.querySelector('.screen.active');
+    if (a && a.id === 'screen-entry') submitEntry();
+  }
+});
+</script>
+</body>
+</html>
